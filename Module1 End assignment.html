@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopNest — discover everyday essentials, electronics, fashion and more.">
+  <title>ShopNest | Discover More. Shop Smarter.</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .navbar { min-height: 76px; }
+    .navbar-brand {
+      color: var(--ink);
+      font-size: 1.65rem;
+      font-weight: 850;
+      letter-spacing: -1px;
+    }
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      margin-right: 7px;
+      color: #fff;
+      background: var(--brand);
+      border-radius: 11px;
+      font-size: 1.15rem;
+    }
+    .navbar .nav-link {
+      color: #475467;
+      font-weight: 600;
+      padding: .65rem .85rem !important;
+    }
+    .navbar .nav-link:hover, .navbar .nav-link.active { color: var(--brand); }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: min(290px, 100%);
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #98a2b3;
+      font-size: .9rem;
+    }
+    .cart-button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 43px;
+      height: 43px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      font-size: 1.15rem;
+    }
+    .cart-count {
+      position: absolute;
+      top: -4px;
+      right: -3px;
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      color: #fff;
+      background: #ef476f;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      font-size: .65rem;
+      font-weight: 800;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 510px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(20,25,48,.91) 0%, rgba(32,36,75,.78) 48%, rgba(32,36,75,.18) 100%),
+        url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=85") center/cover no-repeat;
+      color: #fff;
+    }
+    .hero-content { max-width: 650px; padding: 76px 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      color: #ffe0a8;
+      background: rgba(255,181,71,.13);
+      border: 1px solid rgba(255,224,168,.35);
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 620px;
+      margin: 22px 0 16px;
+      font-size: clamp(2.7rem, 6vw, 4.7rem);
+      font-weight: 850;
+      letter-spacing: -2.5px;
+      line-height: 1.04;
+    }
+    .hero h1 span { color: #ffc66e; }
+    .hero p {
+      max-width: 510px;
+      color: rgba(255,255,255,.82);
+      font-size: 1.12rem;
+      line-height: 1.75;
+    }
+    .btn-shop {
+      padding: 13px 23px;
+      color: #fff;
+      background: var(--brand);
+      border: 1px solid var(--brand);
+      border-radius: 9px;
+      font-weight: 750;
+    }
+    .btn-shop:hover { color: #fff; background: var(--brand-dark); border-color: var(--brand-dark); }
+    .btn-outline-light { padding: 13px 23px; border-radius: 9px; font-weight: 750; }
+
+    /* Shared section styles */
+    .section-space { padding: 82px 0; }
+    .section-kicker {
+      color: var(--brand);
+      font-size: .76rem;
+      font-weight: 850;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .section-title {
+      margin: 8px 0 10px;
+      font-size: clamp(1.9rem, 3vw, 2.65rem);
+      font-weight: 850;
+      letter-spacing: -1.2px;
+    }
+    .section-subtitle { color: var(--muted); max-width: 570px; margin: 0 auto; line-height: 1.7; }
+    .section-heading { margin-bottom: 38px; }
+
+    /* Product cards */
+    .products-section { background: var(--surface); }
+    .product-card {
+      height: 100%;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 16px 35px rgba(23,32,51,.09); }
+    .product-image-wrap { position: relative; overflow: hidden; background: #eef0f6; }
+    .product-image {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+    .product-card:hover .product-image { transform: scale(1.045); }
+    .product-badge {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      padding: 6px 10px;
+      color: #fff;
+      background: #ef476f;
+      border-radius: 6px;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+    .product-info { padding: 18px; }
+    .product-category { color: #98a2b3; font-size: .75rem; font-weight: 750; letter-spacing: .7px; text-transform: uppercase; }
+    .product-name { margin: 5px 0 8px; font-size: 1.05rem; font-weight: 800; }
+    .rating { color: #f5a623; font-size: .86rem; }
+    .rating small { margin-left: 5px; color: #98a2b3; }
+    .price-row { display: flex; align-items: center; gap: 9px; margin: 12px 0 15px; }
+    .current-price { color: var(--brand); font-size: 1.18rem; font-weight: 850; }
+    .old-price { color: #98a2b3; font-size: .9rem; text-decoration: line-through; }
+    .discount { color: #16845b; font-size: .75rem; font-weight: 800; }
+    .add-cart {
+      width: 100%;
+      padding: 10px 12px;
+      color: var(--brand);
+      background: #f0efff;
+      border: 0;
+      border-radius: 8px;
+      font-weight: 800;
+      transition: .2s ease;
+    }
+    .add-cart:hover { color: #fff; background: var(--brand); }
+
+    /* Category tiles */
+    .category-tile {
+      position: relative;
+      display: flex;
+      min-height: 220px;
+      align-items: end;
+      overflow: hidden;
+      padding: 23px;
+      color: #fff;
+      border-radius: 16px;
+      background-position: center;
+      background-size: cover;
+      isolation: isolate;
+      transition: transform .2s ease;
+    }
+    .category-tile::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background: linear-gradient(0deg, rgba(13,18,35,.82), rgba(13,18,35,.05));
+    }
+    .category-tile:hover { color: #fff; transform: translateY(-4px); }
+    .category-tile h3 { margin: 0 0 4px; font-size: 1.35rem; font-weight: 850; }
+    .category-tile span { color: rgba(255,255,255,.82); font-size: .88rem; }
+    .category-electronics { background-image: url("https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=80"); }
+    .category-clothing { background-image: url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80"); }
+    .category-footwear { background-image: url("https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"); }
+    .category-books { background-image: url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80"); }
+
+    /* Newsletter */
+    .newsletter { padding: 68px 0; background: #211d50; color: #fff; }
+    .newsletter h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 850; letter-spacing: -1px; }
+    .newsletter p { color: rgba(255,255,255,.72); }
+    .newsletter-form {
+      display: flex;
+      max-width: 480px;
+      gap: 9px;
+      padding: 6px;
+      background: #fff;
+      border-radius: 11px;
+    }
+    .newsletter-form input {
+      min-width: 0;
+      flex: 1;
+      padding: 10px 12px;
+      border: 0;
+      outline: 0;
+    }
+    .newsletter-form button {
+      padding: 10px 17px;
+      color: #fff;
+      background: var(--brand);
+      border: 0;
+      border-radius: 8px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    .site-footer { padding: 62px 0 22px; color: #d6d8e4; background: #15172a; }
+    .footer-brand { color: #fff; font-size: 1.55rem; font-weight: 850; }
+    .footer-copy { max-width: 290px; color: #a8adbf; line-height: 1.75; }
+    .footer-title { margin-bottom: 17px; color: #fff; font-size: .95rem; font-weight: 850; }
+    .footer-links { display: flex; flex-direction: column; gap: 11px; }
+    .footer-links a { color: #a8adbf; font-size: .9rem; }
+    .footer-links a:hover { color: #ffc66e; }
+    .social-links { display: flex; gap: 10px; }
+    .social-links a {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      color: #fff;
+      background: #292c43;
+      border-radius: 50%;
+    }
+    .social-links a:hover { background: var(--brand); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 45px;
+      padding-top: 20px;
+      color: #858ba2;
+      border-top: 1px solid #303249;
+      font-size: .82rem;
+    }
+
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="#home" aria-label="ShopNest home">
+          <span class="brand-mark"><i class="bi bi-bag-heart-fill"></i></span>ShopNest
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#shopNav"
+          aria-controls="shopNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="shopNav">
+          <ul class="navbar-nav mx-auto mb-3 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+            <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          </ul>
+          <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-3">
+            <div class="search-box" role="search" aria-label="Search placeholder">
+              <i class="bi bi-search"></i><span>Search products...</span>
+            </div>
+            <a class="cart-button align-self-start align-self-lg-auto" href="#cart" aria-label="Shopping cart">
+              <i class="bi bi-bag"></i><span class="cart-count" id="cartCount">0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow"><i class="bi bi-stars"></i> Your everyday marketplace</span>
+          <h1 id="hero-title">Discover more.<br><span>Shop smarter.</span></h1>
+          <p>Find the things you love at prices you'll love even more. Explore fresh picks across tech, style, footwear and more.</p>
+          <div class="hero-actions d-flex flex-wrap gap-3 mt-4">
+            <a class="btn btn-shop" href="#products">Shop Now <i class="bi bi-arrow-right ms-1"></i></a>
+            <a class="btn btn-outline-light" href="#deals">View Deals</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section section-space" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="section-kicker">Handpicked for you</span>
+          <h2 class="section-title" id="products-title">Featured Products</h2>
+          <p class="section-subtitle">A few customer favourites to make your everyday a little better.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-4">
+            <article class="product-card">
+              <div class="product-image-wrap">
+                <img class="product-image" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Black wireless headphones">
+                <span class="product-badge">-25%</span>
+              </div>
+              <div class="product-info">
+                <div class="product-category">Electronics</div>
+                <h3 class="product-name">Wireless Headphones</h3>
+                <div class="rating" aria-label="4.8 out of 5 stars">★★★★★ <small>(128)</small></div>
+                <div class="price-row"><span class="current-price">₹2,999</span><span class="old-price">₹3,999</span><span class="discount">25% OFF</span></div>
+                <button class="add-cart" type="button"><i class="bi bi-bag-plus me-1"></i>Add to Cart</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <article class="product-card">
+              <div class="product-image-wrap">
+                <img class="product-image" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" alt="Minimal wrist watch">
+                <span class="product-badge">-20%</span>
+              </div>
+              <div class="product-info">
+                <div class="product-category">Accessories</div>
+                <h3 class="product-name">Classic Wrist Watch</h3>
+                <div class="rating" aria-label="4.6 out of 5 stars">★★★★★ <small>(94)</small></div>
+                <div class="price-row"><span class="current-price">₹1,599</span><span class="old-price">₹1,999</span><span class="discount">20% OFF</span></div>
+                <button class="add-cart" type="button"><i class="bi bi-bag-plus me-1"></i>Add to Cart</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <article class="product-card">
+              <div class="product-image-wrap">
+                <img class="product-image" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Red athletic sneaker">
+                <span class="product-badge">-30%</span>
+              </div>
+              <div class="product-info">
+                <div class="product-category">Footwear</div>
+                <h3 class="product-name">Everyday Sneakers</h3>
+                <div class="rating" aria-label="4.7 out of 5 stars">★★★★★ <small>(216)</small></div>
+                <div class="price-row"><span class="current-price">₹2,099</span><span class="old-price">₹2,999</span><span class="discount">30% OFF</span></div>
+                <button class="add-cart" type="button"><i class="bi bi-bag-plus me-1"></i>Add to Cart</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <article class="product-card">
+              <div class="product-image-wrap">
+                <img class="product-image" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Sporty red shoes">
+                <span class="product-badge">-15%</span>
+              </div>
+              <div class="product-info">
+                <div class="product-category">Sports</div>
+                <h3 class="product-name">Active Street Shoes</h3>
+                <div class="rating" aria-label="4.5 out of 5 stars">★★★★★ <small>(76)</small></div>
+                <div class="price-row"><span class="current-price">₹2,549</span><span class="old-price">₹2,999</span><span class="discount">15% OFF</span></div>
+                <button class="add-cart" type="button"><i class="bi bi-bag-plus me-1"></i>Add to Cart</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <article class="product-card">
+              <div class="product-image-wrap">
+                <img class="product-image" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80" alt="Modern fashion outfit">
+                <span class="product-badge">-35%</span>
+              </div>
+              <div class="product-info">
+                <div class="product-category">Clothing</div>
+                <h3 class="product-name">Casual Style Jacket</h3>
+                <div class="rating" aria-label="4.8 out of 5 stars">★★★★★ <small>(153)</small></div>
+                <div class="price-row"><span class="current-price">₹1,949</span><span class="old-price">₹2,999</span><span class="discount">35% OFF</span></div>
+                <button class="add-cart" type="button"><i class="bi bi-bag-plus me-1"></i>Add to Cart</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <article class="product-card">
+              <div class="product-image-wrap">
+                <img class="product-image" src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80" alt="Open book on a desk">
+                <span class="product-badge">-10%</span>
+              </div>
+              <div class="product-info">
+                <div class="product-category">Books</div>
+                <h3 class="product-name">The Reading Collection</h3>
+                <div class="rating" aria-label="4.9 out of 5 stars">★★★★★ <small>(201)</small></div>
+                <div class="price-row"><span class="current-price">₹449</span><span class="old-price">₹499</span><span class="discount">10% OFF</span></div>
+                <button class="add-cart" type="button"><i class="bi bi-bag-plus me-1"></i>Add to Cart</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space" id="categories" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="section-kicker">Explore the collection</span>
+          <h2 class="section-title" id="categories-title">Shop by Category</h2>
+          <p class="section-subtitle">Browse your favourite departments and find something made for you.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a class="category-tile category-electronics" href="#products" aria-label="Shop Electronics">
+              <div><h3>Electronics</h3><span>Smart picks for modern life <i class="bi bi-arrow-up-right"></i></span></div>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a class="category-tile category-clothing" href="#products" aria-label="Shop Clothing">
+              <div><h3>Clothing</h3><span>Refresh your everyday style <i class="bi bi-arrow-up-right"></i></span></div>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a class="category-tile category-footwear" href="#products" aria-label="Shop Footwear">
+              <div><h3>Footwear</h3><span>Find your next favourite pair <i class="bi bi-arrow-up-right"></i></span></div>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a class="category-tile category-books" href="#products" aria-label="Shop Books">
+              <div><h3>Books</h3><span>Stories worth getting lost in <i class="bi bi-arrow-up-right"></i></span></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="newsletter" id="deals" aria-labelledby="newsletter-title">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7 text-center text-lg-start">
+            <span class="section-kicker" style="color:#ffc66e">The ShopNest newsletter</span>
+            <h2 id="newsletter-title" class="mt-2">A little joy in your inbox.</h2>
+            <p class="mb-0">Sign up for new arrivals, members-only offers and deals worth opening.</p>
+          </div>
+          <div class="col-lg-5">
+            <form class="newsletter-form" action="#" method="get">
+              <label class="visually-hidden" for="newsletterEmail">Email address</label>
+              <input id="newsletterEmail" type="email" placeholder="Enter your email address" required>
+              <button type="submit">Subscribe <i class="bi bi-arrow-right ms-1"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer" id="about">
+    <div class="container">
+      <div class="row g-5">
+        <section class="col-12 col-md-6 col-lg-4" aria-labelledby="footer-about">
+          <a class="footer-brand" href="#home"><i class="bi bi-bag-heart-fill me-2"></i>ShopNest</a>
+          <h2 class="visually-hidden" id="footer-about">About ShopNest</h2>
+          <p class="footer-copy mt-3">Your happy place for everyday shopping. Discover thoughtful finds, great value and a smoother way to shop.</p>
+        </section>
+        <nav class="col-6 col-md-3 col-lg-2" aria-labelledby="footer-links">
+          <h2 class="footer-title" id="footer-links">Quick Links</h2>
+          <div class="footer-links">
+            <a href="#home">Home</a><a href="#products">Products</a><a href="#categories">Categories</a><a href="#deals">Special Deals</a>
+          </div>
+        </nav>
+        <section class="col-6 col-md-3 col-lg-3" aria-labelledby="footer-contact">
+          <h2 class="footer-title" id="footer-contact">Contact</h2>
+          <div class="footer-links">
+            <a href="mailto:hello@shopnest.example"><i class="bi bi-envelope me-2"></i>hello@shopnest.example</a>
+            <a href="tel:+911234567890"><i class="bi bi-telephone me-2"></i>+91 12345 67890</a>
+            <span><i class="bi bi-geo-alt me-2"></i>Hyderabad, India</span>
+          </div>
+        </section>
+        <section class="col-12 col-lg-3" aria-labelledby="footer-social">
+          <h2 class="footer-title" id="footer-social">Follow Us</h2>
+          <p class="footer-copy">Stay connected for updates, inspiration and fresh offers.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ShopNest. All rights reserved.</span>
+        <span>Made for better everyday shopping.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
